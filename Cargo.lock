@@ -400,7 +400,7 @@ dependencies = [
 [[package]]
 name = "cdrv"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-infra/cdrv.git?branch=main#72beb7c38352b0ed845b4b90a3eda71a147a3046"
+source = "git+https://git.corbet.ch/corbet-infra/cdrv.git?branch=main#26c91b918bc80e0bf548eedc058c6738e7b9e1c0"
 dependencies = [
  "serde",
  "serde_json",
