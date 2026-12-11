@@ -8,11 +8,24 @@ actions = ["fmt", "test", "clippy"]
 cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
 
 [render]
-render_schema = 2
+render_schema = 3
 
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
 checks = ["rust"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+
+# The release is the conductor (cdct: daemon and command line) as one static Linux binary (x86_64, musl) plus SHA256SUMS, built only when a release is dispatched.
+[checks.release-build]
+kind = "commands"
+commands = [["bash", ".ci/release-build.sh"]]
+# never cached: a cached check sees only its declared environment, and the release run hands over CCID_RELEASE_*
+cache = false
+
+[release]
+kind = "binary"
+version = "Cargo.toml"
+platforms = ["linux-x86_64"]
+build = ["release-build"]
