@@ -389,6 +389,12 @@ a patch on the command line rather than committing one:
 cargo --config 'patch."https://git.corbet.ch/corbet-infra/cdrv.git".cdrv.path="../cdrv"' test
 ```
 
+## Releases
+
+Each release on this forge (`https://git.corbet.ch/corbet-infra/cdct/releases`) holds `cdct-v<version>-x86_64-unknown-linux-musl`, the daemon and
+the command line as one static executable, and `SHA256SUMS`. It is built only when a release is dispatched (`ccid release`), and packagers fetch it by
+version and checksum. The tray client (feature `tray`) is not part of the release.
+
 ## License
 
 `LGPL-3.0-only WITH LGPL-3.0-linking-exception`; see `LICENSE`.
