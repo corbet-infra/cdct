@@ -25,6 +25,8 @@ mod config;
 #[cfg(unix)]
 mod daemon;
 mod ladder;
+#[cfg(unix)]
+mod panel;
 mod protocol;
 mod tray;
 

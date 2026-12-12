@@ -7,7 +7,7 @@ targets = [{ triple = "x86_64-unknown-linux-gnu" }, { triple = "aarch64-unknown-
 [licenses]
 version = 2
 confidence-threshold = 0.8
-allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+allow = ["MIT", "Apache-2.0", "Unicode-3.0", "ISC", "BSD-3-Clause"]
 exceptions = [
   { crate = "cdct", allow = ["LGPL-3.0-only WITH LGPL-3.0-linking-exception"] },
 ]

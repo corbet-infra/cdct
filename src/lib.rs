@@ -42,6 +42,7 @@ pub mod gpu;
 pub mod holders;
 pub mod ladder;
 pub mod memory;
+pub mod panel;
 pub mod plan;
 pub mod policy;
 pub mod protocol;

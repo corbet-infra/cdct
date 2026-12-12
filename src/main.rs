@@ -69,6 +69,44 @@ enum Command {
         #[arg(long)]
         json: bool,
     },
+    /// Serve the live GPU page: card memory, amdgpu kernel records, GPU pods.
+    Panel {
+        /// The address to serve on.
+        #[arg(long, default_value = "0.0.0.0:8080")]
+        listen: String,
+        /// The `class/drm` directory of sysfs.
+        #[arg(long, default_value = "/host/sys/class/drm")]
+        sys: PathBuf,
+        /// The kernel log device.
+        #[arg(long, default_value = "/dev/kmsg")]
+        kmsg: PathBuf,
+        /// The uptime file.
+        #[arg(long, default_value = "/proc/uptime")]
+        uptime: PathBuf,
+        /// The Kubernetes API.
+        #[arg(long, default_value = "https://kubernetes.default.svc")]
+        kube: String,
+        /// The service account directory (`token`, `ca.crt`).
+        #[arg(long, default_value = "/var/run/secrets/kubernetes.io/serviceaccount")]
+        serviceaccount: PathBuf,
+        /// The name the page shows.
+        #[arg(long, default_value = "gpu")]
+        name: String,
+        /// The label selector of the GPU tenants.
+        #[arg(
+            long,
+            env = "MANAGED_LABEL",
+            default_value = "nixgpu.corbet.ch/managed=true"
+        )]
+        managed_label: String,
+        /// The namespaces whose pods the page lists, comma-separated.
+        #[arg(
+            long,
+            env = "PANEL_NS",
+            default_value = "comfy,llm,tts,gpu-platform,autoscale"
+        )]
+        namespaces: String,
+    },
     /// Print a decision; change nothing.
     Plan {
         #[command(subcommand)]
@@ -103,6 +141,30 @@ fn main() -> ExitCode {
         Command::Status { json } => status(&cli, *json),
         Command::Switch { name, json } => switch(&cli, name, *json),
         Command::Watch { json } => watch(&cli, *json),
+        Command::Panel {
+            listen,
+            sys,
+            kmsg,
+            uptime,
+            kube,
+            serviceaccount,
+            name,
+            managed_label,
+            namespaces,
+        } => match cdct::panel::run(cdct::panel::PanelConfig {
+            listen: listen.clone(),
+            sys: sys.clone(),
+            kmsg: kmsg.clone(),
+            uptime: uptime.clone(),
+            kube: kube.clone(),
+            serviceaccount: serviceaccount.clone(),
+            name: name.clone(),
+            managed_label: managed_label.clone(),
+            namespaces: namespaces.clone(),
+        }) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => fail(format!("panel: {error}")),
+        },
         Command::Plan {
             command:
                 PlanCommand::Switch {

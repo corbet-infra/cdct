@@ -223,6 +223,25 @@ the guest channels.
 A request on a guest channel is identified by that channel (`Channel::Guest {
 instance }`); no credential travels with it.
 
+## The GPU panel
+
+`cdct panel` serves the live page of the node that carries the card, from inside a
+pod: `GET /api/state` answers one JSON snapshot, `GET /` the page that draws it,
+every other path 404 and every other method 501. Three samplers fill the
+snapshot: the memory of the card with the most VRAM from sysfs every two
+seconds (900 samples), the amdgpu records of the kernel log from the moment the
+panel started (the last 200, counted as page faults, ring timeouts and resets),
+and the GPU tenants (`MANAGED_LABEL`), the pods of `PANEL_NS` and the GPU
+resources of every node from the Kubernetes API every five seconds, with the
+pod's service account. Every path is a flag with the in-pod default; `--name`
+is the name the page shows. It reads and never writes.
+
+The contract is `tests/it/panel.rs`: it runs the panel as a child process on
+recorded inputs (a sysfs tree, a kernel log file, a fake API) for a node
+without a card, an idle card and a faulting card. `CDCT_PANEL_UNDER_TEST` runs
+another implementation with the same arguments against it; the panel this one
+replaced passed it unchanged.
+
 ## Protocol
 
 One JSON message per line. A request carries a `request` tag:
@@ -324,6 +343,7 @@ The crate exposes the following modules (all public; `daemon` is Unix-only):
 | `holders` | The holder table and its single-writer store. |
 | `ladder` | Live ladder guard, shed and restore decisions. |
 | `memory` | The ported memory guard and RAM admission. |
+| `panel` | `cdct panel`: the live GPU page (card memory, amdgpu kernel records, GPU pods). |
 | `plan` | Switch, shed, restore and guard plans as ordered steps. |
 | `policy` | Every threshold as data, with defaults. |
 | `protocol` | The JSON-lines request and reply types. |

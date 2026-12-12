@@ -28,12 +28,14 @@ tray = ["dep:tray-icon", "dep:winit"]
 
 [dependencies]
 cdrv = { git = "https://git.corbet.ch/corbet-infra/cdrv.git", branch = "main" }
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"] }
 fs2 = "0.4"
 listenfd = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider"] }
 tray-icon = { version = "0.26", optional = true, default-features = false, features = ["ksni"] }
 winit = { version = "0.30", optional = true }
 
