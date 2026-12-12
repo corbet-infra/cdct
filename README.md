@@ -373,8 +373,8 @@ daemon over a temporary Unix socket, the guest channel that identifies its
 instance, and the tray menu model without a display.
 
 CI is declared in `.ci/ccid.toml` and rendered into `.forgejo/workflows/`. The
-`verify` job runs the `rust` check with the `fmt`, `test` and `clippy` actions;
-the `portable-paths` job runs the `portable-paths` check.
+`verify` job runs the `rust` check with the `fmt`, `test` and `clippy` actions and the
+`portable-paths` check that ccid adds to every repository (report mode).
 
 `deny.toml` configures a permissive-only dependency-license policy for
 `cargo-deny`, with an exception for this crate's own licence.
