@@ -21,11 +21,7 @@ command = ["ccid:run-declared-checks"]
 [checks.release-build]
 kind = "commands"
 commands = [["bash", ".ci/release-build.sh"]]
-# never cached: a cached check sees only its declared environment, and the release run hands over CCID_RELEASE_*
+# never cached: a cached check sees only its declared environment, and the release run hands over CIDR_RELEASE_*
 cache = false
 
-[release]
-kind = "binary"
-version = "Cargo.toml"
-platforms = ["linux-x86_64"]
-build = ["release-build"]
+[publish]
