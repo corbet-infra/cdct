@@ -46,9 +46,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let proxy = event_loop.create_proxy();
 
     let menu_proxy = proxy.clone();
-    MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+    MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |event: MenuEvent| {
         let _ = menu_proxy.send_event(UserEvent::Menu(event));
-    }));
+    })));
 
     start_subscription(endpoint.clone(), proxy.clone());
 
