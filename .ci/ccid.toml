@@ -5,6 +5,8 @@ project = "cdct"
 [checks.rust]
 kind = "cargo"
 actions = ["fmt", "test", "clippy"]
+# The release builds cdct-tray (feature `tray`): verify builds it too, so a lock refresh cannot break the release unseen.
+features = ["tray"]
 cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
 
 [render]
